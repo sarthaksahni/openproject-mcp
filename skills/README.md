@@ -6,8 +6,15 @@ Use them with Claude, Gemini, Grok, ChatGPT, Cursor, or any other agent that acc
 
 | Folder | Purpose |
 |--------|---------|
+| `setup-open-project/` | First-time setup: base URL, `/my/access_tokens`, MCP env, verify auth |
 | `openproject-discover/` | First-contact discovery of types, hierarchy, and conventions |
 | `openproject/` | Everyday create / list / update / time-entry usage |
+
+## Suggested order
+
+1. **setup-open-project** — credentials and client env  
+2. **openproject-discover** — learn this instance  
+3. **openproject** — day-to-day operations  
 
 ## How to use in any client
 
@@ -16,7 +23,7 @@ Use them with Claude, Gemini, Grok, ChatGPT, Cursor, or any other agent that acc
    - a system / custom instruction,
    - a project rule or AGENTS file, or
    - your client’s skill / prompt library mechanism.
-3. Ensure the OpenProject MCP server is connected (see [docs/clients.md](../docs/clients.md)).
+3. Ensure the OpenProject MCP server is connected (see [docs/clients.md](../docs/clients.md) and [docs/setup.md](../docs/setup.md)).
 
 ## Extending later
 

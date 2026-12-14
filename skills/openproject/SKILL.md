@@ -11,18 +11,19 @@ description: >-
 
 Call the `openproject.*` MCP tools. Do not invent a second HTTP client.
 
-If the project’s types, statuses, or hierarchy are unknown, run the
-**openproject-discover** skill first and follow that map.
+If credentials or the MCP client are not configured yet, run **setup-open-project**
+first (token URL: `{BASE}/my/access_tokens`). If the project’s types, statuses, or
+hierarchy are unknown, run **openproject-discover** next.
 
 ## Configuration
 
-Set in your MCP client’s environment for this server (see repo `docs/clients.md`):
+Set in your MCP client’s environment for this server (see repo `docs/setup.md` and `docs/clients.md`):
 
 - `OPENPROJECT_BASE_URL` — origin only
-- `OPENPROJECT_TOKEN` — API token (Basic auth user `apikey`)
+- `OPENPROJECT_TOKEN` — API token from `{BASE}/my/access_tokens` (Basic auth user `apikey`)
 - `OPENPROJECT_PROJECT_ID_DEFAULT` — optional project id or identifier
 
-If a tool returns `Missing OPENPROJECT_BASE_URL` or `Missing OPENPROJECT_TOKEN`, stop and tell the user to set those keys in the MCP client. Do not ask them to paste the token into chat.
+If a tool returns `Missing OPENPROJECT_BASE_URL` or `Missing OPENPROJECT_TOKEN`, stop and run **setup-open-project**. Do not ask them to paste the token into chat.
 
 ## Tool order
 

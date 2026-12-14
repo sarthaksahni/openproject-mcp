@@ -7,10 +7,13 @@ This server speaks **MCP over stdio**. Any client that can launch a local proces
 | Variable | Required | Notes |
 |----------|----------|--------|
 | `OPENPROJECT_BASE_URL` | yes | Origin only, e.g. `https://openproject.example.com` |
-| `OPENPROJECT_TOKEN` | yes | OpenProject → My account → Access tokens |
+| `OPENPROJECT_TOKEN` | yes | Create at `{BASE}/my/access_tokens` — see [setup.md](setup.md) |
 | `OPENPROJECT_PROJECT_ID_DEFAULT` | no | Numeric id or project identifier |
+| `OPENPROJECT_CORE_VERSION` | no | Optional product version override (e.g. `18.0.2`) |
 
-Auth to OpenProject is HTTP Basic: username `apikey`, password = token. Never commit tokens.
+Auth to OpenProject is HTTP Basic: username `apikey` (literal, not your login), password = API token. Never commit tokens.
+
+**Token URL:** `https://YOUR-HOST/my/access_tokens` · Docs: [Access tokens](https://www.openproject.org/docs/user-guide/account-settings/access-tokens/) · Full checklist: [setup.md](setup.md)
 
 **Shared launch command:**
 

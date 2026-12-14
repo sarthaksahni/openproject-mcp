@@ -18,9 +18,11 @@ Do **not** assume Epic → Story → Task or any fixed type ids. Every OpenProje
 
 ## Procedure
 
+0. **Setup** — If env/auth is missing or unknown, run **setup-open-project** first (`{BASE}/my/access_tokens` for the API token).
+
 1. **Version** — `openproject.get_server_info`. Note `coreVersion` / capabilities (workspaces vs projects, time-entry link mode). API protocol is always v3.
 
-2. **Auth** — `openproject.get_current_user`. If env is missing, stop and tell the user to set `OPENPROJECT_BASE_URL` and `OPENPROJECT_TOKEN` in their MCP client (see `docs/clients.md`). Never ask them to paste the token into chat.
+2. **Auth** — `openproject.get_current_user`. If env is missing, stop and run **setup-open-project** (see `docs/setup.md`). Never ask them to paste the token into chat.
 
 3. **Project** — If `projectId` is unknown, `openproject.list_projects`. Prefer the user’s named project or `OPENPROJECT_PROJECT_ID_DEFAULT`. On OpenProject 17+ the list may include portfolios/programs.
 

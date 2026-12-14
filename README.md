@@ -7,7 +7,15 @@
 
 **OpenProject MCP** is an open-source [Model Context Protocol (MCP)](https://modelcontextprotocol.io/) server for [OpenProject](https://www.openproject.org/) **API v3**. Use it from any MCP-compatible AI client—**Claude**, **Gemini**, **Grok**, **ChatGPT**, **Cursor**, and others—to manage projects, work packages, sprints/versions, comments, and time entries (self-hosted or OpenProject Cloud).
 
-> Clone → `npm install` → point your MCP client at `server.mjs` → set your API token locally. Never commit secrets.
+> Clone → `npm install` → create an API token at `{BASE}/my/access_tokens` → point your MCP client at `server.mjs` → set env locally. Never commit secrets.
+
+**Create a token:** open [Access tokens](https://www.openproject.org/docs/user-guide/account-settings/access-tokens/) in the UI, or go directly to:
+
+```text
+https://YOUR-OPENPROJECT-HOST/my/access_tokens
+```
+
+Account settings → Access tokens → **+ API token**. Copy it once (OpenProject will not show it again). Full checklist: **[docs/setup.md](docs/setup.md)**.
 
 ## Connect your AI client
 
@@ -71,7 +79,7 @@ With environment:
 | Variable | Required | Notes |
 |----------|----------|--------|
 | `OPENPROJECT_BASE_URL` | yes | Origin only, e.g. `https://openproject.example.com` |
-| `OPENPROJECT_TOKEN` | yes | Access token |
+| `OPENPROJECT_TOKEN` | yes | API token from `{BASE}/my/access_tokens` |
 | `OPENPROJECT_PROJECT_ID_DEFAULT` | no | Numeric id or project/workspace identifier |
 | `OPENPROJECT_CORE_VERSION` | no | Force product version (e.g. `18.0.2`) when root omits `coreVersion` |
 | `OPENPROJECT_API_PATH` | no | Default `/api/v3` |
@@ -88,7 +96,8 @@ Optional instructions under [`skills/`](skills/) teach any model **when** and **
 
 | Playbook | Role |
 |----------|------|
-| [`openproject-discover`](skills/openproject-discover/SKILL.md) | **Run first.** Learn types, statuses, hierarchy, and conventions from the live instance. |
+| [`setup-open-project`](skills/setup-open-project/SKILL.md) | **First-time setup.** Explain `/my/access_tokens`, ask for base URL / project, verify MCP env. |
+| [`openproject-discover`](skills/openproject-discover/SKILL.md) | Learn types, statuses, hierarchy, and conventions from the live instance. |
 | [`openproject`](skills/openproject/SKILL.md) | Day-to-day tool usage after discovery. |
 
 ## MCP tools (OpenProject API v3)
@@ -138,6 +147,7 @@ See [CONTRIBUTING.md](CONTRIBUTING.md). Keep this repo generic: no private hosts
 ## Links
 
 - Repository: [github.com/sarthaksahni/openproject-mcp](https://github.com/sarthaksahni/openproject-mcp)
+- OpenProject account / token setup: [docs/setup.md](docs/setup.md)
 - Client setup: [docs/clients.md](docs/clients.md)
 - Version compatibility: [docs/compatibility.md](docs/compatibility.md)
 - OpenProject: [openproject.org](https://www.openproject.org/)
