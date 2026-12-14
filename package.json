@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "private": false,
   "type": "module",
-  "description": "stdio MCP server for OpenProject API v3 (self-hosted or cloud)",
+  "description": "OpenProject MCP server — Model Context Protocol connector for OpenProject API v3 (Cursor, Claude, self-hosted or cloud)",
   "license": "MIT",
   "bin": {
     "openproject-mcp": "./server.mjs"
