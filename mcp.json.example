@@ -1,0 +1,13 @@
+{
+  "mcpServers": {
+    "openproject": {
+      "command": "node",
+      "args": ["/absolute/path/to/openproject-mcp/server.mjs"],
+      "env": {
+        "OPENPROJECT_BASE_URL": "https://openproject.example.com",
+        "OPENPROJECT_TOKEN": "your-api-token",
+        "OPENPROJECT_PROJECT_ID_DEFAULT": ""
+      }
+    }
+  }
+}

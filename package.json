@@ -1,0 +1,31 @@
+{
+  "name": "openproject-mcp",
+  "version": "1.0.0",
+  "private": false,
+  "type": "module",
+  "description": "stdio MCP server for OpenProject API v3 (self-hosted or cloud)",
+  "license": "MIT",
+  "bin": {
+    "openproject-mcp": "./server.mjs"
+  },
+  "scripts": {
+    "start": "node server.mjs"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "keywords": [
+    "mcp",
+    "openproject",
+    "cursor",
+    "model-context-protocol"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/sarthaksahni/openproject-mcp.git"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.12.1",
+    "zod": "^3.24.2"
+  }
+}
