@@ -6,7 +6,8 @@
       "env": {
         "OPENPROJECT_BASE_URL": "https://openproject.example.com",
         "OPENPROJECT_TOKEN": "your-api-token",
-        "OPENPROJECT_PROJECT_ID_DEFAULT": ""
+        "OPENPROJECT_PROJECT_ID_DEFAULT": "",
+        "OPENPROJECT_CORE_VERSION": ""
       }
     }
   }

@@ -18,21 +18,23 @@ Do **not** assume Epic → Story → Task or any fixed type ids. Every OpenProje
 
 ## Procedure
 
-1. **Auth** — `openproject.get_current_user`. If env is missing, stop and tell the user to set `OPENPROJECT_BASE_URL` and `OPENPROJECT_TOKEN` in their MCP client (see `docs/clients.md`). Never ask them to paste the token into chat.
+1. **Version** — `openproject.get_server_info`. Note `coreVersion` / capabilities (workspaces vs projects, time-entry link mode). API protocol is always v3.
 
-2. **Project** — If `projectId` is unknown, `openproject.list_projects`. Prefer the user’s named project or `OPENPROJECT_PROJECT_ID_DEFAULT`.
+2. **Auth** — `openproject.get_current_user`. If env is missing, stop and tell the user to set `OPENPROJECT_BASE_URL` and `OPENPROJECT_TOKEN` in their MCP client (see `docs/clients.md`). Never ask them to paste the token into chat.
 
-3. **Types** — `openproject.list_types`. Record id → name for every type. Note which types appear as parents vs leaves in practice (do not invent a hierarchy from names alone).
+3. **Project** — If `projectId` is unknown, `openproject.list_projects`. Prefer the user’s named project or `OPENPROJECT_PROJECT_ID_DEFAULT`. On OpenProject 17+ the list may include portfolios/programs.
 
-4. **Sample work packages** — `openproject.list_work_packages` with a modest `pageSize` (e.g. 50–100). For several packages that look like roots and children, `openproject.get_work_package` and inspect:
+4. **Types** — `openproject.list_types`. Record id → name for every type. Note which types appear as parents vs leaves in practice (do not invent a hierarchy from names alone).
+
+5. **Sample work packages** — `openproject.list_work_packages` with a modest `pageSize` (e.g. 50–100). For several packages that look like roots and children, `openproject.get_work_package` and inspect:
    - `_links.type`, `_links.status`, `_links.parent`, `_links.children`
    - `subject` patterns (prefixes, naming)
    - `description` conventions (acceptance sections, estimates)
    - `estimatedTime` / derived fields if present
 
-5. **Versions / sprints** — `openproject.list_project_versions` when the user mentions sprints, versions, or roadmaps.
+6. **Versions / sprints** — `openproject.list_project_versions` when the user mentions sprints, versions, or roadmaps.
 
-6. **Time logging (optional)** — `openproject.get_time_entry_schema` only if the user will log time; cache activity ids for later.
+7. **Time logging (optional)** — `openproject.get_time_entry_schema` only if the user will log time; cache activity ids for later.
 
 ## Summarize for the user
 

@@ -44,11 +44,13 @@ Full steps, config snippets, and tunnel notes for cloud UIs: **[docs/clients.md]
 
 | Component | Support |
 |-----------|---------|
-| OpenProject API | **v3** |
-| OpenProject product | Any instance exposing API v3 (self-hosted or cloud) |
+| OpenProject API protocol | **`/api/v3`** (not versioned as v10/v18 — see [docs/compatibility.md](docs/compatibility.md)) |
+| OpenProject product | **10+** through current **18.x** (self-hosted or cloud), with adaptive routes |
 | Runtime | **Node.js 18+** |
 | Transport | MCP **stdio** (local). Cloud UIs may need an HTTPS tunnel — see [docs/clients.md](docs/clients.md#remote--tunnel-for-cloud-clients) |
 | Clients | Claude, Gemini, Grok, ChatGPT, Cursor, and other MCP clients |
+
+The server detects `coreVersion` (or probes capabilities) and selects compatible paths/fields — e.g. `/workspaces/:id/...` on **17+**, time-entry `_links.entity` vs `workPackage`. Call `openproject.get_server_info` first. Details: **[docs/compatibility.md](docs/compatibility.md)**.
 
 ## Quick start
 
@@ -70,7 +72,9 @@ With environment:
 |----------|----------|--------|
 | `OPENPROJECT_BASE_URL` | yes | Origin only, e.g. `https://openproject.example.com` |
 | `OPENPROJECT_TOKEN` | yes | Access token |
-| `OPENPROJECT_PROJECT_ID_DEFAULT` | no | Numeric id or project identifier |
+| `OPENPROJECT_PROJECT_ID_DEFAULT` | no | Numeric id or project/workspace identifier |
+| `OPENPROJECT_CORE_VERSION` | no | Force product version (e.g. `18.0.2`) when root omits `coreVersion` |
+| `OPENPROJECT_API_PATH` | no | Default `/api/v3` |
 
 A ready-to-copy JSON block is in [`mcp.json.example`](mcp.json.example). Client-specific files and commands are in **[docs/clients.md](docs/clients.md)**.
 
@@ -91,15 +95,16 @@ Optional instructions under [`skills/`](skills/) teach any model **when** and **
 
 | Tool | Method | Endpoint |
 |------|--------|----------|
+| `openproject.get_server_info` | GET (+ probes) | `/api/v3` — version & capability detection |
 | `openproject.get_current_user` | GET | `/api/v3/users/me` |
 | `openproject.list_projects` | GET | `/api/v3/projects` |
 | `openproject.get_work_package` | GET | `/api/v3/work_packages/:id` |
-| `openproject.list_work_packages` | GET | `/api/v3/projects/:id/work_packages` |
-| `openproject.list_project_versions` | GET | `/api/v3/projects/:id/versions` |
+| `openproject.list_work_packages` | GET | `/workspaces\|projects/:id/work_packages` (version-aware) |
+| `openproject.list_project_versions` | GET | `/workspaces\|projects/:id/versions` (version-aware) |
 | `openproject.list_types` | GET | `/api/v3/types` |
 | `openproject.list_time_entries` | GET | `/api/v3/time_entries` |
 | `openproject.get_time_entry_schema` | GET | `/api/v3/time_entries/schema` |
-| `openproject.create_time_entry` | POST | `/api/v3/time_entries` |
+| `openproject.create_time_entry` | POST | `/api/v3/time_entries` (`entity` / `workPackage` adaptive) |
 | `openproject.create_work_package` | POST | `/api/v3/work_packages` |
 | `openproject.comment_work_package` | POST | `/api/v3/work_packages/:id/activities` |
 | `openproject.update_work_package_status` | PATCH | `/api/v3/work_packages/:id` |
@@ -134,5 +139,6 @@ See [CONTRIBUTING.md](CONTRIBUTING.md). Keep this repo generic: no private hosts
 
 - Repository: [github.com/sarthaksahni/openproject-mcp](https://github.com/sarthaksahni/openproject-mcp)
 - Client setup: [docs/clients.md](docs/clients.md)
+- Version compatibility: [docs/compatibility.md](docs/compatibility.md)
 - OpenProject: [openproject.org](https://www.openproject.org/)
 - Model Context Protocol: [modelcontextprotocol.io](https://modelcontextprotocol.io/)

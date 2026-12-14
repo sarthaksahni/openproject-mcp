@@ -26,11 +26,12 @@ If a tool returns `Missing OPENPROJECT_BASE_URL` or `Missing OPENPROJECT_TOKEN`,
 
 ## Tool order
 
-1. `openproject.get_current_user` to confirm the token works.
-2. `openproject.list_projects` when the project id is unknown.
-3. `openproject.list_types` before `openproject.create_work_package` (`typeId` is numeric).
-4. `openproject.get_time_entry_schema` before `openproject.create_time_entry` (`activityId` is instance-specific).
-5. `openproject.list_project_versions` before filtering by sprint/version.
+1. `openproject.get_server_info` once per instance (API is always v3; product version selects routes).
+2. `openproject.get_current_user` to confirm the token works.
+3. `openproject.list_projects` when the project id is unknown.
+4. `openproject.list_types` before `openproject.create_work_package` (`typeId` is numeric).
+5. `openproject.get_time_entry_schema` before `openproject.create_time_entry` (`activityId` is instance-specific).
+6. `openproject.list_project_versions` before filtering by sprint/version.
 
 `projectId` may be omitted when `OPENPROJECT_PROJECT_ID_DEFAULT` is set. It accepts a numeric id or an identifier.
 
