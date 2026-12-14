@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "private": false,
   "type": "module",
-  "description": "OpenProject MCP server — Model Context Protocol connector for OpenProject API v3 (Cursor, Claude, self-hosted or cloud)",
+  "description": "OpenProject MCP server — Model Context Protocol connector for OpenProject API v3 (Claude, Gemini, Grok, ChatGPT, Cursor; self-hosted or cloud)",
   "license": "MIT",
   "bin": {
     "openproject-mcp": "./server.mjs"
@@ -17,8 +17,12 @@
   "keywords": [
     "mcp",
     "openproject",
-    "cursor",
-    "model-context-protocol"
+    "model-context-protocol",
+    "claude",
+    "gemini",
+    "grok",
+    "chatgpt",
+    "cursor"
   ],
   "repository": {
     "type": "git",

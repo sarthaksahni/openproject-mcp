@@ -5,17 +5,29 @@
 [![MCP](https://img.shields.io/badge/MCP-stdio-purple.svg)](https://modelcontextprotocol.io/)
 [![OpenProject](https://img.shields.io/badge/OpenProject-API%20v3-1F75CB.svg)](https://www.openproject.org/)
 
-**OpenProject MCP** is an open-source [Model Context Protocol (MCP)](https://modelcontextprotocol.io/) server that connects AI coding agents—like [Cursor](https://cursor.com/), Claude Desktop, and other MCP clients—to [OpenProject](https://www.openproject.org/). Manage projects, work packages, sprints/versions, comments, and time entries through natural language against **OpenProject API v3** (self-hosted or OpenProject Cloud).
+**OpenProject MCP** is an open-source [Model Context Protocol (MCP)](https://modelcontextprotocol.io/) server for [OpenProject](https://www.openproject.org/) **API v3**. Use it from any MCP-compatible AI client—**Claude**, **Gemini**, **Grok**, **ChatGPT**, **Cursor**, and others—to manage projects, work packages, sprints/versions, comments, and time entries (self-hosted or OpenProject Cloud).
 
 > Clone → `npm install` → point your MCP client at `server.mjs` → set your API token locally. Never commit secrets.
 
-## Why use an OpenProject MCP connector?
+## Connect your AI client
 
-- Talk to OpenProject from Cursor or any MCP-compatible AI assistant
-- List and create work packages, update status, comment, and log time without leaving the editor
+| Client | Setup |
+|--------|--------|
+| **Claude Desktop** | [docs/clients.md § Claude Desktop](docs/clients.md#claude-desktop) · [Local MCP guide](https://modelcontextprotocol.io/docs/develop/connect-local-servers) · [Download](https://claude.ai/download) |
+| **Gemini CLI** | [docs/clients.md § Gemini CLI](docs/clients.md#gemini-cli) · [MCP docs](https://geminicli.com/docs/tools/mcp-server/) · [Gemini CLI](https://geminicli.com/) |
+| **Grok** | [docs/clients.md § Grok](docs/clients.md#grok-build--terminal) · [MCP docs](https://docs.grok.com/build/features/mcp-servers) · [Connectors](https://grok.com/connectors) |
+| **ChatGPT** | [docs/clients.md § ChatGPT](docs/clients.md#chatgpt) · [Custom MCP](https://help.openai.com/en/articles/12584461-connecting-custom-mcp-servers-in-chatgpt) |
+| **Cursor** | [docs/clients.md § Cursor](docs/clients.md#cursor) · [Cursor MCP](https://docs.cursor.com/context/model-context-protocol) |
+
+Full steps, config snippets, and tunnel notes for cloud UIs: **[docs/clients.md](docs/clients.md)**.
+
+## Why this connector?
+
+- Control OpenProject from the AI assistant you already use
+- List and create work packages, update status, comment, and log time via API v3
 - Works with **self-hosted OpenProject** and **OpenProject Cloud**
-- Includes **Cursor Agent Skills** so the model discovers your instance’s types, statuses, and hierarchy instead of guessing
-- Lightweight Node.js stdio server — no separate daemon to host
+- Includes optional **agent playbooks** (`skills/`) so models discover your instance’s types and hierarchy instead of guessing
+- Lightweight Node.js **stdio** MCP server
 
 ## Features
 
@@ -27,7 +39,6 @@
 | **Types** | List work-package types (required before create) |
 | **Time tracking** | Schema lookup, list entries, create time entries (ISO-8601 hours) |
 | **Auth** | OpenProject API token via HTTP Basic (`apikey` + token) |
-| **Skills** | `openproject-discover` + `openproject` for Cursor agents |
 
 ## Compatibility
 
@@ -36,8 +47,8 @@
 | OpenProject API | **v3** |
 | OpenProject product | Any instance exposing API v3 (self-hosted or cloud) |
 | Runtime | **Node.js 18+** |
-| Transport | MCP **stdio** |
-| Clients | Cursor, Claude Desktop, and other MCP clients |
+| Transport | MCP **stdio** (local). Cloud UIs may need an HTTPS tunnel — see [docs/clients.md](docs/clients.md#remote--tunnel-for-cloud-clients) |
+| Clients | Claude, Gemini, Grok, ChatGPT, Cursor, and other MCP clients |
 
 ## Quick start
 
@@ -47,31 +58,13 @@ cd openproject-mcp
 npm install
 ```
 
-### Configure Cursor (MCP)
+Point your client at:
 
-1. Open **Cursor Settings → MCP**.
-2. Add a server (or merge [`mcp.json.example`](mcp.json.example) into `~/.cursor/mcp.json`):
-
-```json
-{
-  "mcpServers": {
-    "openproject": {
-      "command": "node",
-      "args": ["/absolute/path/to/openproject-mcp/server.mjs"],
-      "env": {
-        "OPENPROJECT_BASE_URL": "https://openproject.example.com",
-        "OPENPROJECT_TOKEN": "your-api-token",
-        "OPENPROJECT_PROJECT_ID_DEFAULT": ""
-      }
-    }
-  }
-}
+```text
+node /absolute/path/to/openproject-mcp/server.mjs
 ```
 
-3. Create an API token in OpenProject → **My account → Access tokens**.
-4. Reload MCP servers. Smoke-test with `openproject.get_current_user`.
-
-Auth is HTTP Basic: username `apikey`, password = token. Blank Cursor env values fall back to a gitignored `.env` (see [`.env.example`](.env.example)).
+With environment:
 
 | Variable | Required | Notes |
 |----------|----------|--------|
@@ -79,18 +72,18 @@ Auth is HTTP Basic: username `apikey`, password = token. Blank Cursor env values
 | `OPENPROJECT_TOKEN` | yes | Access token |
 | `OPENPROJECT_PROJECT_ID_DEFAULT` | no | Numeric id or project identifier |
 
-## Cursor Agent Skills
+A ready-to-copy JSON block is in [`mcp.json.example`](mcp.json.example). Client-specific files and commands are in **[docs/clients.md](docs/clients.md)**.
 
-Copy or symlink the folders under [`skills/`](skills/) into your Cursor skills path (user or project):
+Blank env values in some editors fall back to a gitignored `.env` (see [`.env.example`](.env.example)).
 
-```bash
-# user-level (all projects)
-cp -R skills/openproject-discover ~/.cursor/skills/
-cp -R skills/openproject ~/.cursor/skills/
-```
+Smoke-test: `openproject.get_current_user`.
 
-| Skill | Role |
-|-------|------|
+## Agent playbooks
+
+Optional instructions under [`skills/`](skills/) teach any model **when** and **how** to use the tools. Paste into system prompts, project rules, or your client’s skill mechanism:
+
+| Playbook | Role |
+|----------|------|
 | [`openproject-discover`](skills/openproject-discover/SKILL.md) | **Run first.** Learn types, statuses, hierarchy, and conventions from the live instance. |
 | [`openproject`](skills/openproject/SKILL.md) | Day-to-day tool usage after discovery. |
 
@@ -123,10 +116,11 @@ cp -R skills/openproject ~/.cursor/skills/
 
 - Node.js 18+
 - An OpenProject instance with API v3 access and an API token
+- An MCP-compatible client (see [docs/clients.md](docs/clients.md))
 
 ## Keywords
 
-`openproject` · `mcp` · `model-context-protocol` · `cursor` · `claude` · `ai-agent` · `project-management` · `work-packages` · `time-tracking` · `openproject-api` · `stdio-mcp`
+`openproject` · `mcp` · `model-context-protocol` · `claude` · `gemini` · `grok` · `chatgpt` · `cursor` · `ai-agent` · `project-management` · `work-packages` · `time-tracking` · `openproject-api` · `stdio-mcp`
 
 ## Contributing
 
@@ -139,5 +133,6 @@ See [CONTRIBUTING.md](CONTRIBUTING.md). Keep this repo generic: no private hosts
 ## Links
 
 - Repository: [github.com/sarthaksahni/openproject-mcp](https://github.com/sarthaksahni/openproject-mcp)
+- Client setup: [docs/clients.md](docs/clients.md)
 - OpenProject: [openproject.org](https://www.openproject.org/)
 - Model Context Protocol: [modelcontextprotocol.io](https://modelcontextprotocol.io/)

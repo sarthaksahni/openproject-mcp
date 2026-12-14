@@ -18,7 +18,7 @@ Do **not** assume Epic → Story → Task or any fixed type ids. Every OpenProje
 
 ## Procedure
 
-1. **Auth** — `openproject.get_current_user`. If env is missing, stop and tell the user to set `OPENPROJECT_BASE_URL` and `OPENPROJECT_TOKEN` in the MCP client. Never ask them to paste the token into chat.
+1. **Auth** — `openproject.get_current_user`. If env is missing, stop and tell the user to set `OPENPROJECT_BASE_URL` and `OPENPROJECT_TOKEN` in their MCP client (see `docs/clients.md`). Never ask them to paste the token into chat.
 
 2. **Project** — If `projectId` is unknown, `openproject.list_projects`. Prefer the user’s named project or `OPENPROJECT_PROJECT_ID_DEFAULT`.
 

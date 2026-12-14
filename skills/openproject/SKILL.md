@@ -16,7 +16,7 @@ If the project’s types, statuses, or hierarchy are unknown, run the
 
 ## Configuration
 
-Set in the MCP client env (e.g. Cursor Settings → MCP → openproject):
+Set in your MCP client’s environment for this server (see repo `docs/clients.md`):
 
 - `OPENPROJECT_BASE_URL` — origin only
 - `OPENPROJECT_TOKEN` — API token (Basic auth user `apikey`)

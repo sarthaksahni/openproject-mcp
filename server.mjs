@@ -2,7 +2,7 @@
 /**
  * OpenProject API v3 MCP server (stdio).
  *
- * Env (Cursor MCP env, process env, or gitignored .env in this folder):
+ * Env (MCP client env, process env, or gitignored .env in this folder):
  *   OPENPROJECT_BASE_URL            required  origin only, no trailing path
  *   OPENPROJECT_TOKEN               required  API token (HTTP Basic user "apikey")
  *   OPENPROJECT_PROJECT_ID_DEFAULT  optional  project id or identifier
@@ -47,7 +47,7 @@ function requireEnv(name) {
   const value = process.env[name]?.trim();
   if (!value) {
     throw new Error(
-      `Missing ${name}. Set it in your MCP client env (e.g. Cursor Settings → MCP → openproject) or in a local .env file.`,
+      `Missing ${name}. Set it in your MCP client env (see docs/clients.md) or in a local .env file.`,
     );
   }
   return value;

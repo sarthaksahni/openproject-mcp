@@ -1,26 +1,29 @@
-# Skills
+# Agent playbooks
 
-Agent Skills for Cursor (and compatible clients). They teach the model **when** and **how** to use the MCP tools — they are not required for the server to run.
+Short instructions that teach an AI model **when** and **how** to use the OpenProject MCP tools. They are **not** required for the server to run and are **not** tied to a single vendor.
+
+Use them with Claude, Gemini, Grok, ChatGPT, Cursor, or any other agent that accepts system/project instructions.
 
 | Folder | Purpose |
 |--------|---------|
 | `openproject-discover/` | First-contact discovery of types, hierarchy, and conventions |
 | `openproject/` | Everyday create / list / update / time-entry usage |
 
-## Install into Cursor
+## How to use in any client
 
-```bash
-cp -R openproject-discover openproject ~/.cursor/skills/
-```
-
-Or copy into a project’s `.cursor/skills/` if you want skills only for that repo.
+1. Open the relevant `SKILL.md`.
+2. Paste the body into:
+   - a system / custom instruction,
+   - a project rule or AGENTS file, or
+   - your client’s skill / prompt library mechanism.
+3. Ensure the OpenProject MCP server is connected (see [docs/clients.md](../docs/clients.md)).
 
 ## Extending later
 
-Add new skill folders here in later commits, for example:
+Add new folders here in later commits, for example:
 
 - Sprint / version reporting
 - Burndown or time-spent summaries
 - Org-specific conventions (keep those private if they contain internal process)
 
-Keep each skill self-contained with a `SKILL.md` frontmatter `name` and `description`.
+Keep each playbook self-contained with YAML frontmatter `name` and `description` when your client supports that format.
